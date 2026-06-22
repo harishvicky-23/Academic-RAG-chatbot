@@ -1,5 +1,5 @@
 # RAG - QA
-
+v3
 This repository contains a Retrieval Augmented Generation (RAG) application. This application allows you to ingest data and then interact with it through a user-friendly interface.
 
 ## Prerequisites
