@@ -1,13 +1,11 @@
 import os
-
-from langchain.document_loaders.generic import GenericLoader
+from langchain_community.document_loaders.generic import GenericLoader
+from langchain_community.document_loaders.blob_loaders.youtube_audio import YoutubeAudioLoader
 from langchain_community.document_loaders.parsers.audio import FasterWhisperParser
-from langchain.document_loaders.blob_loaders.youtube_audio import YoutubeAudioLoader
-
-from langchain.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain.vectorstores import Chroma
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
 
 from config import config
 
@@ -135,7 +133,6 @@ def ingest_all_documents(
         embedding=embeddings,
         persist_directory=persist_directory
     )
-    vectordb.persist() # Explicitly persist the database
     print(f"Successfully processed {len(chunked_docs)} document chunks and persisted Chroma DB.")
     print(f"You can now run your application using the data in '{persist_directory}'.")
     print("--- Document ingestion process complete ---")

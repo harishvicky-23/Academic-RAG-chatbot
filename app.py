@@ -4,13 +4,13 @@ import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
-# LangGraph and Langchain imports
+
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import START, MessagesState, StateGraph
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 from langchain_groq import ChatGroq
-from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 
 from config import config
 
@@ -44,7 +44,7 @@ vectordb = get_vector_store(embeddings)
 def get_chat_model():
     """Caches the ChatGroq model."""
     return ChatGroq(
-        model="llama-3.1-8b-instant",
+        model="llama-3.3-70b-versatile",
         temperature=0.0, # Lowering temperature for more consistent answers
         max_tokens=400
     )
